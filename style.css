@@ -209,7 +209,8 @@ footer .wires { top: auto; bottom: 22px; transform: scaleY(-1); }
 .bar i::before { content: ""; display: block; width: var(--w); min-width: 6px; height: 100%; border-radius: 11px; background: #3f9fd0; animation: grow .9s cubic-bezier(.2,.8,.2,1); }
 .bar.mine i::before { background: var(--teal); } .bar.mine strong { color: var(--teal); }
 @keyframes grow { from { width: 0; } }
-.said { margin-top: 40px; }
+.results .actions { margin-top: 30px; }
+.said { margin-top: 34px; }
 .teams { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px; }
 .teams button { min-height: 44px; padding: 0 20px; border: 2px solid #3f9fd0; border-radius: 22px; background: transparent; color: #fff; font: 500 16px Roboto, Arial, sans-serif; cursor: pointer; }
 .teams button:hover { background: #17384a; } .teams [aria-pressed=true] { border-color: var(--teal); background: var(--teal); color: #0f171a; }
