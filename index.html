@@ -5,7 +5,7 @@
   <title>Marc Zambrana</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Roboto:ital,wght@0,400;0,500;1,400&display=swap">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -29,20 +29,19 @@
 
   <div class="page" id="content" tabindex="-1">
 
-    <section class="row ">
-      <img src="images/mustang.jpg" width="1280" height="1654" alt="Marc standing next to his red Mustang GT">
-      <div>
+    <section class="zig">
+      <div class="p1"><img src="images/mustang.jpg" width="1280" height="1654" alt="Marc standing next to his red Mustang GT"></div>
+      <div class="t1">
         <h2 class="xl">How It Started</h2>
         <p>I never thought this day would come. I spent years fixing customers' cars, and even though I genuinely love cars, I knew something was missing. I wasn't proud of where I was headed, and the path into management was closing off. Then I found my way back to IT, something I've loved since I was a kid, and for the first time in my career, I'm happy.</p>
       </div>
-    </section>
-    <section class="row ">
-      <img src="images/idf-room.jpg" width="1157" height="1507" alt="Marc terminating cable in front of patch panels">
-      <div>
+      <div class="t2">
         <h2 class="xl">How It's Going</h2>
         <p>These days I'm more likely to be tracing cables than chasing an oil leak. What surprised me is how much carried over. A car that won't start and a laptop that won't connect get solved the same way. You start with the basics, rule things out one at a time, and try not to guess.</p>
         <p>The difference is that I actually look forward to it. I still love cars, but these days the only one I worry about is mine 😂</p>
       </div>
+      <div class="p2"><img src="images/idf-room.jpg" width="1157" height="1507" alt="Marc terminating cable in front of patch panels"></div>
+      <svg class="cable" viewBox="0 0 92 402" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="402" gradientUnits="userSpaceOnUse"><stop offset=".2" stop-color="#ff5b57"/><stop offset=".8" stop-color="#2dd4bf"/></linearGradient></defs><path d="M0,20H26L46,42V360L66,382H92" fill="none" stroke="url(#cg)" stroke-width="3"/><circle cx="4" cy="20" r="5" fill="#ff5b57"/><circle cx="88" cy="382" r="5" fill="#2dd4bf"/><g class="car" opacity="0"><g transform="translate(0 10) scale(.98)" fill="#ff5b57"><path d="M14,-4.6L40,-10V2Z M14,4.6L40,-2V10Z" fill="#fff3b0" opacity=".22"/><rect x="-14" y="-6" width="28" height="12" rx="4.6"/><path d="M4.4,-7.4L3,-5.6H5ZM4.4,7.4L3,5.6H5Z"/><path d="M-14,-1.7H14M-14,1.7H14" stroke="#fff" stroke-width="1.3" opacity=".85"/><path d="M1.4,-4.8Q5.6,-4.4 6,0Q5.6,4.4 1.4,4.8L-.4,3.6V-3.6Z" fill="#0d1d24"/><path d="M-9.6,-4Q-10.6,0 -9.6,4L-6.4,3.4V-3.4Z" fill="#0d1d24"/><path d="M12.6,-5V-2.8M12.6,5V2.8" stroke="#fffbe0" stroke-width="1.6"/><path d="M-13.4,-5V-2.6M-13.4,5V2.6" stroke="#ff2d2d" stroke-width="1.5"/></g><animateMotion path="M0,20L26,20L46,42L66,382L92,382" dur="7s" begin="0s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.76;1"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.05;.7;.78;1"/></g></svg>
     </section>
     <section class="center">
       <a class="btn big" href="about.html">Read My Story</a>
@@ -114,7 +113,7 @@
       paused = !paused;
       clearTimeout(timer);
       if (!paused) step();
-      hero.querySelectorAll('svg').forEach(s => paused ? s.pauseAnimations() : s.unpauseAnimations());
+      document.querySelectorAll('.hero svg, .cable').forEach(s => paused ? s.pauseAnimations() : s.unpauseAnimations());
       hold.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
       hold.setAttribute('aria-label', paused ? 'Play the animation' : 'Pause the animation');
     };
