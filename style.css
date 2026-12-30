@@ -156,9 +156,9 @@ footer .wires { top: auto; bottom: 22px; transform: scaleY(-1); }
 .say { fill: #10191c; font: 700 13px Roboto, Arial, sans-serif; text-anchor: middle; }
 @media (prefers-reduced-motion: reduce) { .wires > g { display: none; } }
 
-/* Offset gold frames on the About Me photos, matching Home */
-.gold .row > img { border-radius: 6px; box-shadow: -10px -10px 0 -4px var(--bg), -12px -12px 0 -2px var(--pop); }
-.gold .row.low > img { box-shadow: 10px 10px 0 -4px var(--bg), 12px 12px 0 -2px var(--pop); }
+/* Offset frames on the About Me and project photos, in each page's color, matching Home */
+.gold .row > img, .red .row > img { border-radius: 6px; box-shadow: -10px -10px 0 -4px var(--bg), -12px -12px 0 -2px var(--pop); }
+.gold .row.low > img, .red .row.low > img { box-shadow: 10px 10px 0 -4px var(--bg), 12px 12px 0 -2px var(--pop); }
 
 /* Home story */
 .zig { position: relative; display: grid; grid-template: auto 230px auto / 46fr 8fr 46fr; margin: 10px 0 60px; }
