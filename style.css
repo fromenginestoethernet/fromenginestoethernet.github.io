@@ -20,9 +20,8 @@ header a { color: #fff; text-decoration: none; }
 nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
 nav a:hover { color: var(--teal); }
 nav a[aria-current] { font-weight: 700; }
-nav a[href="fun-zone.html"] { margin: -11px -10px; padding: 11px 20px; background: url(images/flag.svg) center / 100% 100% no-repeat; color: #fff; font-weight: 700; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 5px #000, 0 0 8px #000; transition: transform .2s ease; }
-nav a[href="fun-zone.html"]:hover, nav a[href="fun-zone.html"]:focus-visible { transform: scale(1.08) rotate(-2deg); }
-nav a[href="fun-zone.html"][aria-current] { color: var(--teal); }
+nav a[href="fun-zone.html"]::before { content: ""; display: inline-block; width: 46px; height: 32px; margin: -10px 7px -10px 0; vertical-align: middle; background: url(images/flags.svg) center / contain no-repeat; transition: transform .2s ease; }
+nav a[href="fun-zone.html"]:hover::before, nav a[href="fun-zone.html"]:focus-visible::before { transform: scale(1.18); }
 
 /* Banner with the circuit lines */
 .banner { position: relative; display: grid; place-items: center; height: 284px; overflow: hidden; padding: 0 16px;
