@@ -38,6 +38,9 @@ nav a[href="fun-zone.html"]:hover::before, nav a[href="fun-zone.html"]:focus-vis
 /* Banner with the circuit lines */
 .banner { position: relative; display: grid; place-items: center; height: calc(284px + var(--menu)); margin-top: calc(-1 * var(--menu)); overflow: hidden; padding: var(--menu) 16px 0;
   background: radial-gradient(ellipse 45% 120% at 0 100%, #143d3b, transparent), radial-gradient(ellipse 45% 120% at 100% 0, #143d3b, transparent), #10151d; }
+/* Melts the bottom of the banner into the page */
+.banner::after { content: ""; position: absolute; inset: 35% 0 0; pointer-events: none;
+  background: linear-gradient(rgb(15 23 26 / 0), rgb(15 23 26 / .12) 20%, rgb(15 23 26 / .38) 42%, rgb(15 23 26 / .72) 65%, rgb(15 23 26 / .93) 84%, var(--bg)); }
 .wires { position: absolute; top: var(--menu); overflow: visible; height: 284px; width: 360px; fill: none; stroke-width: 1.8; }
 .wires.left { left: 0; }
 .wires.right { right: 0; }
@@ -50,7 +53,7 @@ nav a[href="fun-zone.html"]:hover::before, nav a[href="fun-zone.html"]:focus-vis
 
 /* Headings */
 h1, h2, h3 { font-family: Oswald, Impact, sans-serif; line-height: 1.2; }
-h1 { position: relative; margin: 0; font-size: 46px; font-weight: 700; text-align: center; text-shadow: 0 2px 12px #0f171a; }
+h1 { position: relative; z-index: 1; margin: 0; font-size: 46px; font-weight: 700; text-align: center; text-shadow: 0 2px 12px #0f171a; }
 h2, h3 { color: var(--teal); }
 h2 { margin: 26px 0 16px; font-size: 25px; font-weight: 600; }
 h2:first-child, h3:first-child { margin-top: 0; }
