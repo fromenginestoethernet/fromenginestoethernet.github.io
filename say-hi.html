@@ -5,7 +5,7 @@
   <title>Say Hi | Marc Zambrana</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Roboto:ital,wght@0,400;0,500;1,400&display=swap">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body class="blue">
   <a class="skip" href="#content">Skip to content</a>
@@ -87,7 +87,8 @@
           <label for="who">Your name (optional)</label>
           <input id="who" name="entry.1588430468" maxlength="80" autocomplete="name">
           <label for="why">Why'd you pick it? Or just say hi</label>
-          <textarea id="why" name="entry.1971118537" rows="4" maxlength="1000"></textarea>
+          <textarea id="why" name="entry.1971118537" rows="4" maxlength="1000" aria-describedby="public"></textarea>
+          <p class="public" id="public">If you pick an engine, your comment may be posted on this page. Your name never will be.</p>
           <p class="problem" role="alert"></p>
           <div class="actions">
             <button class="btn" type="submit">Submit</button>
@@ -95,6 +96,7 @@
           </div>
         </div>
         <div class="thanks" tabindex="-1" hidden></div>
+        <div class="results" hidden></div>
       </form>
     </section>
     <section class="center">
@@ -105,6 +107,61 @@
     </section>
 
     <script>
+      // Vote totals, approved comments and likes
+      const FEED = 'https://script.google.com/macros/s/AKfycbwpxfMAAmz6kmptj7pG6V-gqEhzmZbcuZEDxAecCxi8MD1KVxmnVyQyXlxTn8wiSanT/exec', DEMO = false;
+      const sample = { votes: { LS: 14, Coyote: 17, VK56: 6 }, comments: [
+        { id: 's1', team: 'Coyote', text: 'Sample comment: nothing sounds like a 5.0 at 7,000 RPM.', likes: 8 },
+        { id: 's2', team: 'Coyote', text: 'Sample comment: my first car was a Mustang, so I had no choice.', likes: 3 },
+        { id: 's3', team: 'LS', text: 'Sample comment: it fits in everything. EVERYTHING.', likes: 11 },
+        { id: 's4', team: 'LS', text: 'Sample comment: cheap parts and big power.', likes: 4 },
+        { id: 's5', team: 'VK56', text: 'Sample comment: my Titan has 240,000 miles and still pulls.', likes: 6 }] };
+      const load = async () => DEMO ? sample : (await fetch(FEED)).json();
+      let feed = load().catch(() => null); // fetched before the vote, so the new vote can be added on top
+      const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+      const liked = () => { try { return JSON.parse(localStorage.getItem('liked') || '[]'); } catch { return []; } };
+      async function showResults(box, mine) {
+        const data = await feed;
+        if (!data) return;
+        const votes = { ...data.votes }; votes[mine]++;
+        const total = Object.values(votes).reduce((a, b) => a + b, 0);
+        box.replaceChildren(make('h2', { textContent: 'What people have been choosing' }));
+        for (const [team, n] of Object.entries(votes)) {
+          const share = Math.round(n / total * 100), track = make('i');
+          track.style.setProperty('--w', share + '%');
+          box.append(make('div', { className: team === mine ? 'bar mine' : 'bar' }, make('strong', { textContent: team }), track, make('span', { textContent: `${share}% (${n})` })));
+        }
+        if (data.comments.length) {
+          const list = make('ul'), tabs = make('div', { className: 'teams' }), heading = make('h2');
+          const show = team => {
+            heading.textContent = `What Team ${team} is saying`;
+            tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.textContent === team));
+            const said = data.comments.filter(c => c.team === team).sort((a, b) => b.likes - a.likes);
+            list.replaceChildren(...said.map(comment), ...(said.length ? [] : [make('li', { className: 'quiet', textContent: `Nobody on Team ${team} has said anything yet.` })]));
+          };
+          tabs.append(...Object.keys(votes).map(t => make('button', { type: 'button', textContent: t, onclick: () => show(t) })));
+          box.append(make('div', { className: 'said' }, heading, tabs, list));
+          show(mine);
+        }
+        box.hidden = false;
+      }
+      function comment(c) {
+        const button = make('button', { type: 'button', className: 'like' });
+        const paint = () => {
+          const done = liked().includes(c.id);
+          button.textContent = `\u{1F44D} ${c.likes}`;
+          button.setAttribute('aria-pressed', done);
+          button.setAttribute('aria-label', `${done ? 'Liked' : 'Like this comment'}, ${c.likes} ${c.likes === 1 ? 'like' : 'likes'}`);
+        };
+        button.onclick = async () => {
+          if (liked().includes(c.id)) return;
+          try { localStorage.setItem('liked', JSON.stringify([...liked(), c.id])); } catch {}
+          c.likes++; paint();
+          if (!DEMO) fetch(FEED, { method: 'POST', body: new URLSearchParams({ type: 'like', id: c.id }) }).catch(() => {});
+        };
+        paint();
+        return make('li', {}, make('div', {}, make('small', { textContent: 'Team ' + c.team }), make('p', { textContent: c.text })), button);
+      }
+
       // Sends the vote to Marc's private Google Form without leaving the page
       const form = document.getElementById('vote');
       const problem = form.querySelector('.problem');
@@ -129,6 +186,7 @@
           form.querySelectorAll('input').forEach(input => input.disabled = true);
           form.classList.add('sent');
           thanks.focus();
+          if (pick) showResults(form.querySelector('.results'), pick.split(' ')[0]);
         } catch {
           problem.textContent = "That didn't go through. Try again in a minute.";
         }

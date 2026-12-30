@@ -90,6 +90,16 @@ const QS=[
 ];
 const BIAS=[-0.048,-0.015,-0.062,0.108,-0.06,0.091,-0.15,-0.085,-0.008,-0.011,0.002,0.078,0.031,0.07,-0.158,0.013,-0.06,0.096,0.005,-0.194,0.077,-0.21,0.105,0.099,0.149,0.076,-0.051,0.014,0.271,-0.126,-0.11,-0.038,0.039,-0.031,0.004,0.04,-0.117,0.079,0.03,-0.091,-0.048,-0.142,-0.242,-0.083,-0.01,0.112,-0.181,-0.162,0.111,0.055,-0.029,0.2,0.082,0.161,0.112,0.082,0.093,0.037];
 const FORM_ID='1FAIpQLSf2mXN3V3j0_PWqFGPMZY60Kddc1AIz7W5NFlyoV_53iK-Jdg',ENTRY='entry.1110990377';
+const FEED='https://script.google.com/macros/s/AKfycbwpxfMAAmz6kmptj7pG6V-gqEhzmZbcuZEDxAecCxi8MD1KVxmnVyQyXlxTn8wiSanT/exec',DEMO=false;
+async function lately(mine){const known=CARS.map(c=>c[0]);let cars;
+if(DEMO)cars={'Toyota Supra MK4':9,'Ford Mustang GT':7,'Nissan Skyline GT-R R34':6,'Mazda RX-7':4,'Toyota Camry':3};
+else{try{cars=(await(await fetch(FEED)).json()).cars}catch{return}
+let day='';try{day=localStorage.getItem('counted')||''}catch{}const today=new Date().toDateString();
+if(day!==today){fetch(FEED,{method:'POST',body:new URLSearchParams({type:'quiz',car:mine})}).catch(()=>{});try{localStorage.setItem('counted',today)}catch{}}}
+const top=Object.entries(cars).filter(c=>known.includes(c[0])).sort((a,b)=>b[1]-a[1]).slice(0,5),box=document.getElementById('lately');
+if(!box||top.length<3)return;const h=document.createElement('h2');h.style.fontSize='22px';h.textContent='What people have been getting lately';box.append(h);
+for(const[car,n]of top){const p=document.createElement('p');p.style.cssText='display:flex;justify-content:space-between;gap:12px;margin:10px 0 0';if(car===mine)p.className='t';
+const a=document.createElement('span'),b=document.createElement('b');a.textContent=car;b.textContent=n;p.append(a,b);box.append(p)}box.hidden=false}
 const app=document.getElementById('app');let step=-1,picks=[];
 let ticks='';for(let i=0;i<=10;i++){const a=(-210+i*24)*Math.PI/180,x=Math.cos(a),y=Math.sin(a);ticks+='<line x1="'+(100+76*x)+'" y1="'+(100+76*y)+'" x2="'+(100+88*x)+'" y2="'+(100+88*y)+'" stroke="'+(i>8?'#ff5252':'#f4f7f8')+'" stroke-width="4"/><text x="'+(100+62*x)+'" y="'+(105+62*y)+'" fill="'+(i>8?'#ff5252':'#a9b8bf')+'" font-size="14" text-anchor="middle" font-family="Oswald,sans-serif">'+i+'</text>'}
 // Car photos from Wikimedia Commons: "Name exactly as in CARS":["File name","Photographer","License"]
@@ -165,7 +175,7 @@ const o=app.querySelector('.o');q[1].forEach((a,i)=>{const b=document.createElem
 app.querySelector('.b').onclick=()=>{step?(step--,ask()):start()};focus()}
 function match(){const s=Array(7).fill(0),n=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};picks.forEach((p,q)=>QS[q][1][p][1].forEach((x,k)=>s[k]+=x));const u=n(s);
 return CARS.map((c,j)=>[n(c[2]).reduce((a,x,k)=>a+x*u[k],0)+BIAS[j],c]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
-function result(){app.className='';const [a,b]=match();app.innerHTML=gauge(10)+'<div class="c"><p class="m" style="margin:0">'+(/^[AEIOU]/.test(a[0])?'You are an':'You are a')+'</p><h1 tabindex="-1" style="text-transform:none">'+a[0]+'</h1><p class="t" style="font-size:20px;margin:6px 0 0">'+a[1]+'</p></div>'+pic(a[0])+'<div class="r"><p style="margin-top:0">'+a[3]+'</p><p class="m">'+a[4]+'</p></div><p class="c">Runner up: <b>'+b[0]+'</b></p>'+pic(b[0],300)+'<p class="c"><button class="go" id="s">Try Again</button></p><details><summary>Check out the garage</summary><ul>'+CARS.map(c=>c[0]).sort((x,y)=>x.replace(/^\d{4} /,'').localeCompare(y.replace(/^\d{4} /,''))).map(c=>'<li>'+c+'</li>').join('')+'</ul></details>'+suggest();document.getElementById('s').onclick=start;wire();focus()}
+function result(){app.className='';const [a,b]=match();app.innerHTML=gauge(10)+'<div class="c"><p class="m" style="margin:0">'+(/^[AEIOU]/.test(a[0])?'You are an':'You are a')+'</p><h1 tabindex="-1" style="text-transform:none">'+a[0]+'</h1><p class="t" style="font-size:20px;margin:6px 0 0">'+a[1]+'</p></div>'+pic(a[0])+'<div class="r"><p style="margin-top:0">'+a[3]+'</p><p class="m">'+a[4]+'</p></div><p class="c">Runner up: <b>'+b[0]+'</b></p>'+pic(b[0],300)+'<div class="r" id="lately" hidden></div><p class="c"><button class="go" id="s">Try Again</button></p><details><summary>Check out the garage</summary><ul>'+CARS.map(c=>c[0]).sort((x,y)=>x.replace(/^\d{4} /,'').localeCompare(y.replace(/^\d{4} /,''))).map(c=>'<li>'+c+'</li>').join('')+'</ul></details>'+suggest();document.getElementById('s').onclick=start;wire();focus();lately(a[0])}
 function suggest(){return '<form class="r" id="f"><h2 style="font-size:24px">Don\'t see your car?</h2><p><label for="c">Tell Marc what to add to the garage.</label></p><div class="s"><input id="c" maxlength="60" required autocomplete="off" placeholder="Year, make and model"><button class="go">Suggest It</button></div><p id="msg" role="status" class="t"></p></form>'}
 function wire(){const f=document.getElementById('f'),c=document.getElementById('c'),msg=document.getElementById('msg');let warned='';
 f.onsubmit=async e=>{e.preventDefault();const v=c.value.trim().replace(/\s+/g,' ');if(v.length<2)return;
