@@ -21,8 +21,8 @@ a { color: var(--teal); }
 p { margin: 0 0 16px; }
 
 /* Each page gets its own paint job */
-.red { --glow: #4a1c20; --wire: #a04545; --wire2: #a04545; --pop: #ff5b57; --dot: #ff5b57; }
-.gold { --glow: #43350f; --wire: #96762a; --wire2: #96762a; --pop: #ffc83d; --dot: #ffc83d; }
+.red { --glow: #4a1c20; --wire: #a04545; --wire2: #a04545; --pop: #ff5b57; --dot: #ff5b57; --head: #ff6f6b; }
+.gold { --glow: #43350f; --wire: #96762a; --wire2: #96762a; --pop: #ffc83d; --dot: #ffc83d; --head: #ffc83d; }
 .blue { --glow: #123a52; --wire: #357fa6; --wire2: #357fa6; --pop: #5bc8ff; --dot: #5bc8ff; }
 .paint { font: 400 clamp(38px, 7vw, 86px)/1.1 Anton, Impact, sans-serif; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 6px 30px rgb(0 0 0 / .6); }
 .paint span { color: var(--pop); }
@@ -67,7 +67,7 @@ header nav a[href="fun-zone.html"]:hover::before, header nav a[href="fun-zone.ht
 /* Headings */
 h1, h2, h3 { font-family: Oswald, Impact, sans-serif; line-height: 1.2; }
 h1 { position: relative; z-index: 1; margin: 0; font-size: 46px; font-weight: 700; text-align: center; text-shadow: 0 2px 12px #0f171a; }
-h2, h3 { color: var(--teal); }
+h2, h3 { color: var(--head, var(--teal)); }
 h2 { margin: 26px 0 16px; font-size: 25px; font-weight: 600; }
 h2:first-child, h3:first-child { margin-top: 0; }
 h2.xl { font-size: 46px; font-weight: 600; margin-bottom: 26px; }
