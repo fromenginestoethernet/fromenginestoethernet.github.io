@@ -6,6 +6,12 @@
   --teal: #2dd4bf;
   --red: #e0524f;
   --text: #ffffff;
+  /* Banner and footer paint, changed per page below */
+  --glow: #143d3b;
+  --wire: #1f6f66;
+  --wire2: #2aa595;
+  --pop: var(--red);
+  --dot: var(--teal);
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -13,6 +19,13 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 Robo
 img { display: block; width: 100%; height: auto; }
 a { color: var(--teal); }
 p { margin: 0 0 16px; }
+
+/* Each page gets its own paint job */
+.red { --glow: #4a1c20; --wire: #a04545; --wire2: #a04545; --pop: #ff5b57; --dot: #ff5b57; }
+.gold { --glow: #43350f; --wire: #96762a; --wire2: #96762a; --pop: #ffc83d; --dot: #ffc83d; }
+.blue { --glow: #123a52; --wire: #357fa6; --wire2: #357fa6; --pop: #5bc8ff; --dot: #5bc8ff; }
+.paint { font: 400 clamp(38px, 7vw, 86px)/1.1 Anton, Impact, sans-serif; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 6px 30px rgb(0 0 0 / .6); }
+.paint span { color: var(--pop); }
 
 /* Keyboard users get a clear outline and a skip link, mouse users never see them */
 :focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 4px; }
@@ -25,7 +38,7 @@ html { scroll-padding-top: calc(var(--menu) + 12px); }
 header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 26px; padding: 14px 28px; }
 /* See through at the top so it blends into the banner, soft dark glass once you scroll */
 header::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s ease;
-  background: radial-gradient(ellipse 45% 260% at 100% 0, rgb(20 61 59 / .75), transparent), rgb(16 21 29 / .88); backdrop-filter: blur(10px); }
+  background: radial-gradient(ellipse 45% 260% at 100% 0, var(--glow), transparent), rgb(16 21 29 / .88); backdrop-filter: blur(10px); }
 header.scrolled::before { opacity: 1; }
 header a { color: #fff; text-decoration: none; }
 .name { font-size: 20px; }
@@ -37,19 +50,19 @@ header nav a[href="fun-zone.html"]:hover::before, header nav a[href="fun-zone.ht
 
 /* Banner with the circuit lines */
 .banner { position: relative; display: grid; place-items: center; height: calc(284px + var(--menu)); margin-top: calc(-1 * var(--menu)); overflow: hidden; padding: var(--menu) 16px 0;
-  background: radial-gradient(ellipse 45% 120% at 0 100%, #143d3b, transparent), radial-gradient(ellipse 45% 120% at 100% 0, #143d3b, transparent), #10151d; }
+  background: radial-gradient(ellipse 45% 120% at 0 100%, var(--glow), transparent), radial-gradient(ellipse 45% 120% at 100% 0, var(--glow), transparent), #10151d; }
 /* Melts the bottom of the banner into the page */
 .banner::after { content: ""; position: absolute; inset: 35% 0 0; pointer-events: none;
   background: linear-gradient(rgb(15 23 26 / 0), rgb(15 23 26 / .12) 20%, rgb(15 23 26 / .38) 42%, rgb(15 23 26 / .72) 65%, rgb(15 23 26 / .93) 84%, var(--bg)); }
 .wires { position: absolute; top: var(--menu); overflow: visible; height: 284px; width: 360px; fill: none; stroke-width: 1.8; }
 .wires.left { left: 0; }
 .wires.right { right: 0; }
-.wires .m { stroke: #2aa595; }
-.wires .d { stroke: #1f6f66; }
-.wires .r { stroke: var(--red); stroke-width: 2.4; }
+.wires .m { stroke: var(--wire2); }
+.wires .d { stroke: var(--wire); }
+.wires .r { stroke: var(--pop); stroke-width: 2.4; }
 .wires circle { fill: #10191c; }
-.wires .f { fill: currentColor; stroke: none; color: var(--teal); }
-.wires .r.f { color: var(--red); }
+.wires .f { fill: currentColor; stroke: none; color: var(--dot); }
+.wires .r.f { color: var(--pop); }
 
 /* Headings */
 h1, h2, h3 { font-family: Oswald, Impact, sans-serif; line-height: 1.2; }
@@ -100,7 +113,7 @@ section { margin-bottom: 48px; }
 
 /* Footer: the banner upside down, fading in from the page */
 footer { position: relative; overflow: hidden; padding: 10px 28px 0;
-  background: radial-gradient(ellipse 45% 95% at 0 100%, #143d3b, transparent), radial-gradient(ellipse 45% 95% at 100% 100%, #143d3b, transparent), #10151d; }
+  background: radial-gradient(ellipse 45% 95% at 0 100%, var(--glow), transparent), radial-gradient(ellipse 45% 95% at 100% 100%, var(--glow), transparent), #10151d; }
 footer::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(var(--bg) 30%, rgb(15 23 26 / .93) 40%, rgb(15 23 26 / .7) 54%, rgb(15 23 26 / .36) 72%, rgb(15 23 26 / .1) 90%, rgb(15 23 26 / 0)); }
 footer .wires { top: auto; bottom: 22px; transform: scaleY(-1); }
