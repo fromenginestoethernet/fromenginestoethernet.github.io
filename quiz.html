@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Which Car Are You?</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/latin-500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5/latin-400.css">
+<style>
+:root{--bg:#0f171b;--card:#1b262c;--line:#34454d;--ink:#f4f7f8;--mute:#a9b8bf;--teal:#2dd4bf;--red:#ff5252}
+html{scrollbar-width:thin;scrollbar-color:#34454d #0f171b}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Open Sans",system-ui,sans-serif}
+main{margin:auto;padding:10px 16px 14px;display:flex;flex-direction:column}
+h1,h2{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:44px;text-transform:uppercase}h2{font-size:25px}h2:focus,h1:focus{outline:0}
+.g{width:240px;display:block;margin:0 auto 6px}.q .g{width:120px;margin-bottom:0}.i{justify-content:center}.n{transform-origin:100px 100px;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.c{text-align:center}.m{color:var(--mute)}.t{color:var(--teal)}p{margin:12px 0}
+.o{display:grid;gap:8px;margin-top:12px}button{font:inherit;color:var(--ink);cursor:pointer;border-radius:10px;min-height:48px;padding:9px 14px}
+.o button{line-height:1.35;background:var(--card);border:2px solid var(--line);text-align:left}.o button:hover{border-color:var(--teal)}button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.go{background:var(--teal);color:#08201d;border:0;font-weight:700;padding:12px 30px}.go:hover{background:#5ce4d3}
+.b{background:none;border:0;color:var(--mute);min-height:40px;margin-top:4px;align-self:flex-start;padding:8px 0}.b:hover{color:var(--ink)}
+.r{background:var(--card);border-radius:14px;padding:22px;margin:16px 0}.r p:last-child{margin-bottom:0}
+summary{cursor:pointer;color:var(--teal);padding:12px 0}ul{columns:2;padding-left:20px;margin:4px 0;color:var(--mute);font-size:15px}
+input{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;min-height:52px;padding:10px 14px;flex:1;min-width:0}input::placeholder{color:var(--mute)}input:focus{outline:0;border-color:var(--teal)}.s{display:flex;gap:10px}.go:disabled{opacity:.5}.s{flex-direction:column}ul{columns:1}@media(prefers-reduced-motion:reduce){.n{transition:none}}
+</style></head><body><main id="app"></main><script>
+const CARS=[
+["1970 Dodge Charger R/T","Old School Boss",[-3,-3,3,2,2,-2,-2],"You're loyal, you're loud and you don't back down. People feel you show up before they see you.","Dom's car from the first Fast and Furious."],
+["Dodge Charger Hellcat","Family Size Trouble",[2,-3,3,-1,2,0,-1],"You've got room for everybody and way more power than you need. You're the fun one and the ride home.","The modern Charger with a supercharged V8."],
+["1967 Ford Mustang Fastback","The Comeback Story",[-3,-1,1,3,1,-2,1],"You see potential where everybody else sees junk. Give you enough time and you'll bring anything back to life.","Sean drives one in the last race of Tokyo Drift, with a Nissan engine in the story."],
+["Ford Mustang GT","The Weekend Upgrade",[2,-3,2,2,1,-1,1],"You're happy with what you have and you're still planning the next upgrade. You make a trip to the store feel like an event.","Great taste. Marc drives a 2015."],
+["Toyota Supra MK4","The Legend",[-1,3,1,3,2,0,0],"You're patient, you do the work and then you surprise everybody. People underestimate you exactly once.","Brian's orange car from the first Fast and Furious."],
+["Toyota GR Supra","The Modern Classic",[3,2,1,0,1,-1,2],"You respect where you came from, but you're not stuck there. You take the comparisons and keep moving.","Han drives the new one in F9."],
+["Subaru WRX STI","Snow Day Champion",[1,2,1,2,1,3,-1],"Bad weather is your favorite weather. You're practical enough to have a trunk and wild enough to not care what's in it.","Brian's ride in the back half of the fourth movie."],
+["Mitsubishi Lancer Evo","The Quick Study",[0,3,-1,2,2,3,2],"You learn fast and you never waste a move. You look like a regular sedan until the first corner.","Sean learns to drift in one in Tokyo Drift."],
+["Nissan Skyline GT-R R34","The Poster Car",[-1,3,2,1,1,2,2],"You're the one people had a poster of. You're smart, sharp and cooler than you let on.","Brian's car in 2 Fast 2 Furious."],
+["Nissan GT-R R35","The Problem Solver",[2,3,0,-1,1,3,3],"You did the math before anyone else sat down. You make hard things look boring, and that's a compliment.","Brian gets one in Fast Five. Nissan built the last one in August 2025."],
+["Mazda RX-7","The Free Spirit",[-1,3,2,2,3,-2,2],"You do things your own way, even when it takes extra work. Nobody else sounds like you and that's the point.","Han's orange and black car in Tokyo Drift."],
+["Honda S2000","The Live Wire",[0,2,2,0,1,-2,3],"You've got energy for days and you're best at full speed. Your friends need a nap after hanging out with you.","Suki's pink car in 2 Fast 2 Furious."],
+["Nissan Silvia S15","The Artist",[0,3,1,2,3,-2,1],"You'd rather look good going sideways than play it safe going straight. You make chaos look like a plan.","Tokyo Drift called it the Mona Lisa."],
+["Nissan 350Z","The Smooth Operator",[1,2,1,0,2,-2,1],"You're confident, a little dramatic and always dressed for it. You never rush, but you always get there first.","D.K.'s car in Tokyo Drift."],
+["Mitsubishi Eclipse","The Show Off",[-1,2,3,1,1,0,-3],"You walk in and the whole room knows it. Some people whisper. You brought neon.","Brian's bright green car at the start of the first movie."],
+["1969 Chevy Camaro","The Street Classic",[-3,-3,2,1,1,-1,0],"You're simple, honest and impossible to ignore. You never needed a trend because you started a few.","Brian drives a Yenko version in 2 Fast 2 Furious."],
+["Dodge Challenger","The Big Personality",[1,-3,2,0,0,-1,-3],"You're not in a hurry to change and you don't apologize for taking up space. Everybody's glad you came.","A classic one shows up in 2 Fast 2 Furious."],
+["Chevy Corvette C8","The Overachiever",[3,-2,1,-2,1,-1,3],"You set a goal and then you moved the goal. You make big wins look easy, but you know what it took.","The first regular production Corvette with the engine behind the driver."],
+["Honda Civic Type R","The Smart Money",[3,3,0,1,0,1,2],"You get more out of less than anybody. You found the deal, read the manual and still had fun.","Proof that front wheel drive can be fun."],
+["Jeep Wrangler","The Explorer",[0,-2,0,1,0,3,-3],"If there's a trail, you're on it. If there isn't, you're making one. There's mud on your floor mats and you're proud of it.","Happiest where the pavement ends."],
+["BMW M3 E46","The Perfectionist",[0,0,-1,1,0,-1,3],"You notice the details everybody else misses. You'd rather do it right than do it twice.","Known for one of the best sounding straight sixes around."],
+["Toyota Camry","The Real MVP",[1,1,-3,-3,-3,1,-1],"You're the friend who answers the phone, shows up on time and never breaks down. Every group needs you more than it admits.","It'll still be running when the rest of this list is in the shop."],
+["Acura NSX","The Quiet Genius",[0,3,-1,-1,1,-1,3],"You're the smartest one in the room and you'd never say it out loud. People figure it out on their own.","Mia uses one to help break Dom out in Fast Five."],
+["Lexus LFA","The Hidden Masterpiece",[2,3,2,-2,1,-2,3],"Not everybody gets you, but the ones who do won't stop talking about you. You're worth the wait.","Han drives one after the job in Fast Five."],
+["Mazda Miata","The Happy One",[0,2,-2,1,1,-2,3],"You don't need much to have a great time. Everybody jokes about you until they spend a day with you.","The answer to almost every car question."],
+["Toyota AE86","The Underdog",[-2,3,-2,2,2,-1,3],"You win on skill, not on specs. People with twice the budget are still wondering how you did it.","The mountain pass hero behind Initial D."],
+["Nissan 240SX","The Wild Card",[-1,2,1,3,3,-1,0],"You're always in the middle of a project and somehow it always works out. Mostly. You learn by doing.","Letty's car in the first Fast and Furious."],
+["Acura Integra","The Good Influence",[-1,3,0,1,-1,1,2],"You're steady and quick, and you know more than you let on. Your friends make better choices when you're around.","Mia's car in the first Fast and Furious."],
+["Datsun 240Z","The Timeless One",[-3,2,-1,0,0,-2,2],"You've got good taste and you had it before it was cool. You age better than everyone you know.","The car that made a lot of people take Japanese sports cars seriously."],
+["Volkswagen GTI","The All Rounder",[2,1,-1,0,0,2,1],"You can do a little of everything and do it well. You fit in anywhere and you're never boring.","Groceries on Monday, back roads on Saturday."],
+["Volkswagen Golf R","The Undercover Pro",[2,1,-2,0,1,3,2],"You blend right in and you like it that way. By the time people realize how good you are, you're already done.","All wheel drive and plenty of power, dressed up like a commuter car."],
+["1970 Chevelle SS","The Heavy Hitter",[-3,-3,2,1,1,-1,-3],"You keep it simple and you hit hard. You don't say a lot, but when you do, people listen.","Dom drives one in the first and fourth movies."],
+["Pontiac GTO","The Trailblazer",[-3,-3,1,0,0,0,0],"You did it first and you don't need the credit. Half the people around you are copying your homework.","The one a lot of people say started the muscle car craze."],
+["Pontiac Firebird Trans Am","The Outlaw",[-2,-2,3,0,3,-1,-1],"Rules are more like suggestions to you. You've got charm, good stories and probably a great jacket.","You already know the movie. It has a bandit in it."],
+["Buick Grand National","The Dark Horse",[-1,-1,-2,1,2,0,-3],"You dress plain and you stay quiet right up until it counts. Then nobody can catch you.","From the tanker heist that opens the fourth movie."],
+["Dodge Viper","The Thrill Seeker",[0,-3,3,0,3,-3,0],"You've never done anything halfway. You're exciting, a little scary and nobody forgets meeting you.","A giant V10 and very little adult supervision."],
+["Ford F-150 Raptor","The Go Big Type",[2,-3,2,0,2,3,-3],"You bring the fun and you have room to carry it. If there's a hill, you're already at the top.","A pickup truck that wants to be a desert racer."],
+["Shelby GT500","The Headliner",[1,-3,3,0,3,-1,1],"You had plenty and you still asked for more. You love the spotlight and honestly, it loves you back.","The Mustang for people who think a Mustang is too calm."],
+["Porsche 911","The Craftsman",[1,1,0,-1,0,1,3],"You found what you're good at and kept getting better at it. You don't chase trends. You refine.","Same basic shape for decades, because it works."],
+["Tesla Model S Plaid","The Early Adopter",[3,1,-2,-3,2,1,-1],"You had it before your friends knew what it was. You're quiet, you're quick and your phone is always updated.","No engine noise. Still faster than almost everything here."],
+["1964 Chevy Impala","The Cruiser",[-3,-2,3,2,-3,-1,-2],"You're in no rush because you want people to enjoy the view. You bring the music, the style and the good mood.","Low, slow and better looking than everybody else."],
+["Ford Crown Victoria","The Authority",[-1,-3,-3,0,-1,1,-2],"You've seen it all and nothing shakes you. When you walk up, people suddenly start behaving.","Everybody slows down when they see one."],
+["Toyota Tacoma","The Handy One",[1,1,-2,2,-2,3,-2],"Everybody calls you when they're moving. You've got the tools, you've got the time and you never complain. Much.","It'll probably outlive all of us."],
+["Honda Civic Hatchback","The Self Starter",[-1,3,1,3,0,1,0],"You started with almost nothing and built it up piece by piece. You're proof that you don't need a big budget to be great.","The first project car for a whole generation."],
+["Ford Focus RS","The Hyper One",[2,-1,2,0,2,3,1],"You've got more energy than your size should allow. You turn every errand into a rally stage.","A hatchback with a drift mode."],
+["Mini Cooper","The Charmer",[1,1,1,-1,-1,0,2],"You're small, quick and impossible not to like. You can talk your way into any parking spot.","It fits where the rest of this list doesn't."],
+["Eagle Talon TSi (1990 to 1994)","The Deep Cut",[-2,1,0,3,1,2,-1],"You're the one people have to be told about, and then they can't stop asking questions. Real ones know exactly who you are.","Turbo, all wheel drive if you picked right, and popup headlights on the early ones."],
+["Eagle Talon TSi (1995 to 1998)","The Secret Weapon",[0,2,2,2,2,2,-2],"You've got a famous relative, but you never needed the attention. You just show up and win.","The Eclipse's cousin, with the same turbo engine and a badge people forgot."],
+["BMW M3 E30","The Original",[-3,1,0,1,1,-1,3],"You set the standard and everybody after you gets compared to you. You're humble about it. Mostly.","Built so BMW could go racing. This is where the M3 started."],
+["BMW M3 E92","The High Note",[1,0,2,0,2,-1,2],"You save your best for the end of the night. When it's time to shine, everybody hears it.","The M3 that came with a V8."],
+["BMW M4","The Bold One",[3,0,3,-1,1,0,1],"You have strong opinions and you wear them right on your face. Love it or hate it, everybody's looking.","Yes, the one with the big grille."],
+["BMW M2","The Pocket Rocket",[3,0,0,0,2,-2,2],"You're compact, you're feisty and you've got nothing to prove. You prove it anyway.","The one people call the closest thing to the old school M cars."],
+["BMW 1M","The Rare Find",[1,0,1,1,3,-1,3],"There aren't many people like you and your friends know it. You got put together from the best parts of everybody else.","BMW built it for a short time and people have been chasing them ever since."],
+["BMW M5 E39","The Gentleman",[-1,-1,-2,0,1,-1,2],"You've got manners, a nice watch and a wild side that only comes out when somebody earns it.","A V8, a manual and a suit and tie."],
+["BMW M5 E60","The Double Life",[1,-1,-1,1,3,0,0],"You're all business from nine to five. After that, nobody's quite sure what you're up to.","A V10 in a family sedan. They were the chase cars in Fast & Furious 6."],
+["BMW Z3 M Coupe","The Oddball",[-1,0,1,1,2,-3,2],"You never fit in and you stopped trying a long time ago. Now everybody wants to be like you.","Fans call it the clown shoe, and they mean it with love."],
+["BMW 2002","The Old Soul",[-3,1,-2,1,-1,-1,2],"You like good coffee, old records and the long way home. You make simple look really good.","The little sedan that made BMW famous for being fun."],
+["BMW 335i","The Smart Shopper",[1,1,-1,2,0,0,0],"You figured out how to get most of the good stuff for half the money. Now you're helping your friends do it too.","Twin turbos and one very long list of tuning parts."]
+];
+const QS=[
+["It's Friday night. Where are you?",[["At a car meet, hood up, talking to everybody",[0,0,2,1,0,0,-1]],["In the garage, finally getting to that project",[-1,0,-1,3,0,0,0]],["On an empty back road with a lot of curves",[0,1,0,0,1,0,3]],["On the couch, and I'm not sorry about it",[1,0,-3,-2,-2,0,-1]]]],
+["Pick a sound.",[["A big V8 shaking the windows",[-1,-3,2,0,0,0,-1]],["Turbo whistle and that flutter when you let off",[0,3,1,1,0,1,-1]],["An engine screaming at redline",[0,1,1,0,2,-1,2]],["Quiet. I'm trying to hear my music",[1,0,-3,-1,-1,1,0]]]],
+["Your computer freezes in the middle of something important.",[["Restart it and hope for the best",[0,0,-1,-1,0,0,-1]],["Dig in until I know exactly why",[0,1,-1,2,-1,0,2]],["Hit it. Sometimes that works",[-1,-1,1,1,2,0,-2]],["Good excuse to buy a new one",[3,0,1,-2,0,0,0]]]],
+["Pick your era.",[["The 60s and 70s, all steel and no cup holders",[-3,-2,0,1,0,-1,0]],["The 90s and 2000s, when the legends were made",[-1,3,1,1,1,0,0]],["Brand new, with every gadget they offer",[3,0,1,-1,0,0,1]],["Whatever starts every single morning",[1,0,-2,-2,-2,1,0]]]],
+["You wake up and there's a foot of snow outside.",[["Finally. I'm going out to play",[0,1,0,0,1,3,0]],["The car stays in the garage under its cover",[-1,-1,1,1,-1,-3,1]],["I'm going out sideways and I regret nothing",[0,1,1,0,3,-1,-1]],["I take it slow and get everybody home safe",[1,0,-1,-1,-2,1,0]]]],
+["How would your friends describe you?",[["Loud, loyal and always there",[0,-2,2,0,0,0,-2]],["Quiet until somebody sets me off",[0,1,-2,0,1,1,1]],["The one with the style",[1,1,2,-1,1,-1,1]],["The one who fixes everything",[-1,0,-1,3,-1,1,0]]]],
+["Pick a road trip.",[["Route 66 with the windows down",[-2,-3,1,0,-1,-1,-1]],["Tokyo at night with all the neon",[0,3,2,0,1,-1,0]],["A mountain pass that never goes straight",[1,1,-1,0,1,0,3]],["A dirt trail with no cell service",[0,-1,-1,1,1,3,-3]]]],
+["Somebody hands you a blank check for one upgrade.",[["More power. Always more power",[0,-1,1,1,2,0,-2]],["Suspension, brakes and good tires",[0,1,-1,1,-1,1,3]],["Paint, wheels and a body kit",[0,1,3,1,0,-1,-1]],["Nothing. It's perfect how it is",[1,-1,-1,-3,-1,0,0]]]],
+["What's in your trunk right now?",[["Tools, spare parts and a jug of oil",[-1,0,0,3,0,1,0]],["A big speaker box. That's it, that's the trunk",[0,0,3,0,1,-1,-1]],["Jumper cables, a blanket and snacks for everybody",[1,0,-2,0,-2,2,0]],["Helmet and gloves, just in case",[0,0,0,0,2,-1,2]]]],
+["What matters most to you in a car?",[["The story behind it",[-3,0,0,2,0,-1,0]],["How it feels in a corner",[0,1,-1,0,1,0,3]],["The look on people's faces when I pull up",[1,-1,3,-1,1,-1,-1]],["That it can take me anywhere, any time",[1,0,-1,0,-1,3,-1]]]]
+];
+const BIAS=[-0.048,-0.015,-0.062,0.108,-0.06,0.091,-0.15,-0.085,-0.008,-0.011,0.002,0.078,0.031,0.07,-0.158,0.013,-0.06,0.096,0.005,-0.194,0.077,-0.21,0.105,0.099,0.149,0.076,-0.051,0.014,0.271,-0.126,-0.11,-0.038,0.039,-0.031,0.004,0.04,-0.117,0.079,0.03,-0.091,-0.048,-0.142,-0.242,-0.083,-0.01,0.112,-0.181,-0.162,0.111,0.055,-0.029,0.2,0.082,0.161,0.112,0.082,0.093,0.037];
+const FORM_ID='1FAIpQLSf2mXN3V3j0_PWqFGPMZY60Kddc1AIz7W5NFlyoV_53iK-Jdg',ENTRY='entry.1110990377';
+const app=document.getElementById('app');let step=-1,picks=[];
+let ticks='';for(let i=0;i<=10;i++){const a=(-210+i*24)*Math.PI/180,x=Math.cos(a),y=Math.sin(a);ticks+='<line x1="'+(100+76*x)+'" y1="'+(100+76*y)+'" x2="'+(100+88*x)+'" y2="'+(100+88*y)+'" stroke="'+(i>8?'#ff5252':'#f4f7f8')+'" stroke-width="4"/><text x="'+(100+62*x)+'" y="'+(105+62*y)+'" fill="'+(i>8?'#ff5252':'#a9b8bf')+'" font-size="14" text-anchor="middle" font-family="Oswald,sans-serif">'+i+'</text>'}
+// Car photos from Wikimedia Commons: "Name exactly as in CARS":["File name","Photographer","License"]
+const PICS={
+"1970 Dodge Charger R/T":["1970 Dodge Charger R-T (16777116820).jpg","Jeremy from Sydney, Australia","CC BY 2.0"],
+"Dodge Charger Hellcat":["2015 Dodge Charger SRT Hellcat (21607570552).jpg","Sicnag","CC BY 2.0"],
+"1967 Ford Mustang Fastback":["1967 Ford Mustang Fastback (4835026207).jpg","Spanish Coches","CC BY 2.0"],
+"Ford Mustang GT":["Ford Mustang GT 5.0 Premium 2015 (16116850783).jpg","order_242 from Chile","CC BY-SA 2.0"],
+"Toyota Supra MK4":["Toyota Supra JZA80, Bangladesh. (30982360318).jpg","Shadman Samee from Dhaka, Bangladesh","CC BY-SA 2.0"],
+"Toyota GR Supra":["2021 Toyota GR Supra 3.0 front.jpg","LuvsMG481","CC BY-SA 4.0"],
+"Subaru WRX STI":["Subaru IMPREZA WRX STI (GH-GDB) front.JPG","Tokumeigakarinoaoshima","CC0"],
+"Mitsubishi Lancer Evo":["2005 Mitsubishi Lancer Evolution IX BS O24.jpg","MrWalkr","CC BY-SA 4.0"],
+"Nissan Skyline GT-R R34":["2001 Nissan Skyline GT-R V-Spec II R34 (79241).jpg","Calreyn88","CC BY-SA 4.0"],
+"Nissan GT-R R35":["NISSAN GT-R R35 2011.JPG","CEFICEFI","CC BY 3.0"],
+"Mazda RX-7":["1994 Mazda RX-7 R2 in Vintage Red, front left (Lime Rock).jpg","Mr.choppers","CC BY-SA 3.0"],
+"Honda S2000":["Honda S2000 front 20080214.jpg","Rudolf Stricker","CC BY-SA 3.0"],
+"Nissan Silvia S15":["Nissan Silvia S15 Spec S (1).jpg","Ethan Llamas","CC BY-SA 4.0"],
+"Nissan 350Z":["2004 Nissan 350Z 3.5 Front.jpg","Vauxford","CC BY-SA 4.0"],
+"Mitsubishi Eclipse":["'96 Mitsubishi Eclipse GSX.jpg","The Dude 421","CC BY-SA 3.0"],
+"1969 Chevy Camaro":["1969 Chevrolet Camaro SS Sport Coupe, front right, 06-13-2026.jpg","MercurySable99","CC BY-SA 4.0"],
+"Dodge Challenger":["Leimershof 7. US-Car-Treffen Dodge Challenger SRT8 (2011)-20230910-RM-162130.jpg","Ermell","CC BY-SA 4.0"],
+"Chevy Corvette C8":["Chevrolet Corvette Stingray (C8) Washington DC Metro Area, USA.jpg","OWS Photography","CC BY 4.0"],
+"Honda Civic Type R":["Honda CIVIC TYPE R (FK8).jpg","Tokumeigakarinoaoshima","CC BY-SA 4.0"],
+"Jeep Wrangler":["2026 Jeep Wrangler 4-door Rubicon Whitecap, front left, 09-12-2026.jpg","MercurySable99","CC BY-SA 4.0"],
+"BMW M3 E46":["BMW M3 coupe E46.jpg","IFCAR","Public domain"],
+"Toyota Camry":["2023 Toyota Camry XSE, front right, 08-30-2026.jpg","MercurySable99","CC BY-SA 4.0"],
+"Acura NSX":["1991 Acura NSX, front left (Huntington).jpg","Mr.choppers","CC BY-SA 3.0"],
+"Lexus LFA":["2011 Lexus LFA White.jpg","MrWalkr","CC BY-SA 4.0"],
+"Mazda Miata":["Mazda MX-5 Miata with front-end bra, Strathroy, Ontario, 2026-05-17.jpg","Chris Woodrich","CC BY-SA 4.0"],
+"Toyota AE86":["Toyota SPRINTER TRUENO 3door (AE86) front.JPG","Tokumeigakarinoaoshima","CC0"],
+"Nissan 240SX":["Nissan 240SX -- 03-16-2012.JPG","IFCAR","Public domain"],
+"Acura Integra":["Acura Integra Type R yellow.jpg","Jacob Frey 4A","CC BY 2.0"],
+"Datsun 240Z":["1973 Datsun 240Z white.jpg","Calreyn88","CC BY 4.0"],
+"Volkswagen GTI":["2023 Volkswagen Golf GTI 40th Anniversary Edition in Pomelo Yellow Metallic, front right (Queen Street 2023).jpg","Elise240SX","CC BY-SA 4.0"],
+"Volkswagen Golf R":["Volkswagen GOLF R (3BA-CDDNFF) front.jpg","Tokumeigakarinoaoshima","CC BY-SA 4.0"],
+"1970 Chevelle SS":["1970 Chevrolet Chevelle SS 396 Sport Coupe, front left, 06-08-2024.jpg","MercurySable99","CC BY-SA 4.0"],
+"Pontiac GTO":["1967 Pontiac GTO (36695099685).jpg","More Cars from Berlin, Germany","CC BY 2.0"],
+"Pontiac Firebird Trans Am":["1977 Pontiac Firebird Trans Am, front left (Cruisin' the River Lowellville Car Show, June 19th, 2023).jpg","MercurySable99","CC BY-SA 4.0"],
+"Buick Grand National":["1987 Buick Regal Grand National, front left (2022 Back to the 50's Weekend).jpg","MercurySable99","CC BY-SA 4.0"],
+"Dodge Viper":["Dodge Viper 6.jpg","Calreyn88","CC BY-SA 4.0"],
+"Ford F-150 Raptor":["Ford F-150 Raptor SVT 2010.jpg","papurojugarpool","CC BY-SA 2.0"],
+"Shelby GT500":["2020 Ford Mustang Shelby GT500 in Oxford White, 05-31-2024.jpg","Ethan Llamas","CC BY-SA 4.0"],
+"Porsche 911":["Porsche 992 Carrera S coupe IMG 5838.jpg","Alexander Migl","CC BY-SA 4.0"],
+"Tesla Model S Plaid":["Tesla Model S Plaid Autofrühling Ulm IMG 9278 (cropped).jpg","Alexander-93","CC BY-SA 4.0"],
+"1964 Chevy Impala":["1964 Chevrolet Impala Sport Sedan, front left, 05-26-2025.jpg","MercurySable99","CC BY-SA 4.0"],
+"Ford Crown Victoria":["2001 Ford Crown Victoria, front left, 09-06-2026.jpg","MercurySable99","CC BY-SA 4.0"],
+"Toyota Tacoma":["Toyota Tacoma (N300) TRD 1X7A2437.jpg","Alexander-93","CC BY-SA 4.0"],
+"Honda Civic Hatchback":["Honda Civic (EG) Washington DC Metro Area, USA.jpg","OWS Photography","CC BY 4.0"],
+"Ford Focus RS":["Ford Focus RS Mk III DSC 8314.jpg","Alexander Migl","CC BY-SA 4.0"],
+"Mini Cooper":["2007 Mini Cooper S Hardtop, front right, 09-09-2023.jpg","MercurySable99","CC BY-SA 4.0"],
+"Eagle Talon TSi (1990 to 1994)":["Eagle Talon TSI AWD 1992.jpg","MikeTSIawd","CC BY-SA 3.0"],
+"Eagle Talon TSi (1995 to 1998)":["Eagle Talon TSi 2G (cropped).jpg","Mikeetc on en.wikipedia","CC BY-SA 3.0"],
+"BMW M3 E30":["BMW E30 M3.jpg","FotoSleuth","CC BY 2.0"],
+"BMW M3 E92":["BMW M3 GTS E92.jpg","Calreyn88","CC BY-SA 4.0"],
+"BMW M4":["BMW M4 COUPE (F82) China (3).jpg","Dinkun Chen","CC BY-SA 4.0"],
+"BMW M2":["BMW M2 (F87) Washington DC Metro Area, USA (1).jpg","OWS Photography","CC BY 4.0"],
+"BMW 1M":["BMW 1-Series M -- 2011 DC.jpg","IFCAR","Public domain"],
+"BMW M5 E39":["2001 BMW M5 (81341).jpg","Calreyn88","CC BY-SA 4.0"],
+"BMW M5 E60":["BMW M5 E60 Interlagos Blue Metallic 01.jpg","Ethan Llamas","CC BY-SA 4.0"],
+"BMW Z3 M Coupe":["1999 BMW Z3 M Coupe Blue.jpg","MrWalkr","CC BY-SA 4.0"],
+"BMW 2002":["BMW 2002 Tii (12675905915).jpg","nakhon100","CC BY 2.0"],
+"BMW 335i":["BMW 335i Coupé E92 (9857806936).jpg","nakhon100","CC BY 2.0"]
+};
+function pic(k){const p=PICS[k];if(!p)return '';const u=encodeURIComponent(p[0]).replace(/'/g,'%27'),m=p[2].match(/^CC (BY(?:-SA)?) ([\d.]+)$/),l=m?'<a target="_blank" rel="noopener" style="color:inherit" href="https://creativecommons.org/licenses/'+m[1].toLowerCase()+'/'+m[2]+'/">'+p[2]+'</a>':p[2];return '<figure style="margin:14px 0;text-align:center"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/'+u+'?width=500" alt="'+k+'" style="width:100%;max-width:420px;border-radius:8px" onerror="this.parentNode.remove()"><figcaption class="m" style="font-size:11px">Photo: <a target="_blank" rel="noopener" style="color:inherit" href="https://commons.wikimedia.org/wiki/File:'+u+'">'+p[1]+'</a>, '+l+'</figcaption></figure>'}
+function fit(){const z=Math.min(1.5,Math.max(.66,innerWidth/360));app.style.zoom=z;app.style.minHeight=innerHeight/z-1+'px'}addEventListener('resize',fit);fit();
+let last=0;
+function gauge(v){const f=-120+last*24,t=-120+v*24;last=v;setTimeout(()=>{const n=app.querySelector('.n');if(n)n.style.transform='rotate('+t+'deg)'},40);
+return '<svg class="g" viewBox="0 0 200 160" aria-hidden="true">'+ticks+'<g class="n" style="transform:rotate('+f+'deg)"><path d="M96 104L100 34L104 104Z" fill="#2dd4bf"/></g><circle cx="100" cy="100" r="9" fill="#f4f7f8"/></svg>'}
+function focus(){const e=app.querySelector('[tabindex]');if(e)e.focus({preventScroll:true});if(step>=0)window.scrollTo(0,0)}
+function start(){step=-1;picks=[];app.className='i';app.innerHTML=gauge(0)+'<div class="c"><h1 tabindex="-1">Which Car Are You?</h1><p>Ten quick questions. '+CARS.length+' cars in the garage. No wrong answers.</p><p class="m">From old school muscle to the legends of Fast and Furious.</p><p><button class="go" id="s">Start Your Engine</button></p></div>';document.getElementById('s').onclick=()=>{step=0;ask()}}
+function ask(){const q=QS[step];app.className='q';app.innerHTML=gauge(step)+'<p class="c m" style="margin:0 0 8px">Question '+(step+1)+' of '+QS.length+'</p><h2 class="c" tabindex="-1">'+q[0]+'</h2><div class="o"></div><button class="b">Back</button>';
+const o=app.querySelector('.o');q[1].forEach((a,i)=>{const b=document.createElement('button');b.textContent=a[0];b.onclick=()=>{picks[step]=i;step++;step<QS.length?ask():result()};o.appendChild(b)});
+app.querySelector('.b').onclick=()=>{step?(step--,ask()):start()};focus()}
+function match(){const s=Array(7).fill(0),n=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};picks.forEach((p,q)=>QS[q][1][p][1].forEach((x,k)=>s[k]+=x));const u=n(s);
+return CARS.map((c,j)=>[n(c[2]).reduce((a,x,k)=>a+x*u[k],0)+BIAS[j],c]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+function result(){app.className='';const [a,b]=match();app.innerHTML=gauge(10)+'<div class="c"><p class="m" style="margin:0">'+(/^[AEIOU]/.test(a[0])?'You are an':'You are a')+'</p><h1 tabindex="-1" style="text-transform:none">'+a[0]+'</h1><p class="t" style="font-size:20px;margin:6px 0 0">'+a[1]+'</p></div>'+pic(a[0])+'<div class="r"><p style="margin-top:0">'+a[3]+'</p><p class="m">'+a[4]+'</p></div><p class="c">Runner up: <b>'+b[0]+'</b></p><p class="c"><button class="go" id="s">Try Again</button></p><details><summary>Check out the garage</summary><ul>'+CARS.map(c=>c[0]).sort((x,y)=>x.replace(/^\d{4} /,'').localeCompare(y.replace(/^\d{4} /,''))).map(c=>'<li>'+c+'</li>').join('')+'</ul></details>'+suggest();document.getElementById('s').onclick=start;wire();focus()}
+function suggest(){return '<form class="r" id="f"><h2 style="font-size:24px">Don\'t see your car?</h2><p><label for="c">Tell Marc what to add to the garage.</label></p><div class="s"><input id="c" maxlength="60" required autocomplete="off" placeholder="Year, make and model"><button class="go">Suggest It</button></div><p id="msg" role="status" class="t"></p></form>'}
+function wire(){const f=document.getElementById('f'),c=document.getElementById('c'),msg=document.getElementById('msg');let warned='';
+f.onsubmit=async e=>{e.preventDefault();const v=c.value.trim().replace(/\s+/g,' ');if(v.length<2)return;
+const w=v.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),hit=CARS.find(k=>{const n=k[0].toLowerCase().split(/[^a-z0-9]+/);return w.length&&w.every(x=>n.includes(x))});
+if(hit&&warned!==v){warned=v;msg.textContent='The '+hit[0]+' is already in there. If you mean a different one, add the year or model, or hit the button again to send it anyway.';return}
+const b=f.querySelector('button');b.disabled=true;
+try{await fetch('https://docs.google.com/forms/d/e/'+FORM_ID+'/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({[ENTRY]:v})});msg.textContent='Got it. Thanks for the suggestion!';c.value=''}catch(x){msg.textContent='That didn\'t go through. Try again in a minute.'}b.disabled=false}}
+start();
+</script></body></html>
