@@ -5,12 +5,13 @@
   <title>Certs and Projects | Marc Zambrana</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Roboto:ital,wght@0,400;0,500;1,400&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
+  <a class="skip" href="#content">Skip to content</a>
   <header>
     <a class="name" href="index.html">Marc Zambrana</a>
-    <nav>
+    <nav aria-label="Main">
       <a href="index.html">Home</a>
       <a href="about.html">About Me</a>
       <a href="certs.html" aria-current=page>Certs and Projects</a>
@@ -19,12 +20,13 @@
     </nav>
   </header>
 
+  <main>
   <div class="banner">
     <svg class="wires left" viewBox="0 0 360 284" aria-hidden="true"><path class="m" d="M0,1H92L114,22H155"/><circle class="m" cx="159" cy="22" r="4"/><path class="d" d="M164,1H338"/><circle class="d" cx="342" cy="1" r="4"/><path class="d" d="M164,1H165"/><circle class="d" cx="160" cy="1" r="4"/><path class="d" d="M0,45H183L205,68H338"/><circle class="d" cx="342" cy="68" r="4"/><circle class="d f" cx="342" cy="68" r="1.8"/><path class="d" d="M0,68H160L183,91H224"/><circle class="d" cx="228" cy="91" r="4"/><circle class="d f" cx="228" cy="91" r="1.8"/><path class="d" d="M0,137H69L91,114H178"/><circle class="d" cx="182" cy="114" r="4"/><circle class="d f" cx="182" cy="114" r="1.8"/><path class="r" d="M0,159H228L274,205H292"/><circle class="r" cx="297" cy="205" r="4"/><circle class="r f" cx="297" cy="205" r="1.8"/><path class="d" d="M0,205H69L92,228H338"/><circle class="d" cx="342" cy="228" r="4"/><path class="d" d="M80,284L114,251H201"/><circle class="d" cx="205" cy="251" r="4"/><circle class="d f" cx="205" cy="251" r="1.8"/><path class="d" d="M149,284L160,274H178"/><circle class="d" cx="182" cy="274" r="4"/></svg><svg class="wires right" viewBox="781 0 360 284" aria-hidden="true"><path class="r" d="M1141,45H913L890,22H826"/><circle class="r" cx="821" cy="22" r="4"/><circle class="r f" cx="821" cy="22" r="1.8"/><path class="d" d="M1141,1H940"/><circle class="d" cx="935" cy="1" r="4"/><path class="d" d="M1141,68H936L913,91H871"/><circle class="d" cx="867" cy="91" r="4"/><path class="d" d="M1141,91H1050L1027,114H963"/><circle class="d" cx="958" cy="114" r="4"/><path class="m" d="M1141,114H1073L1050,137H985"/><circle class="m" cx="981" cy="137" r="4"/><path class="m" d="M1141,182H1073L1050,159H985"/><circle class="m" cx="981" cy="159" r="4"/><circle class="m f" cx="981" cy="159" r="1.8"/><path class="m" d="M1141,228H1073L1050,205H849"/><circle class="m" cx="844" cy="205" r="4"/><path class="m" d="M1141,251H1004L981,274H894"/><circle class="m" cx="890" cy="274" r="4"/><circle class="m f" cx="890" cy="274" r="1.8"/><path class="d" d="M1141,274H1050L1039,284"/></svg>
     <h1>Certs and Projects</h1>
   </div>
 
-  <main>
+  <div class="page" id="content" tabindex="-1">
 
     <section class="text">
         <h2>Certifications</h2>
@@ -141,6 +143,7 @@
     <section class="center">
       <a class="btn big swap" href="fun-zone.html"><span>Enough Shop Talk</span><span aria-hidden="true">Let's Have Some Fun</span></a>
     </section>
+  </div>
   </main>
 
   <script>

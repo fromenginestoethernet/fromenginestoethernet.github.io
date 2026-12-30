@@ -14,6 +14,13 @@ img { display: block; width: 100%; height: auto; }
 a { color: var(--teal); }
 p { margin: 0 0 16px; }
 
+/* Keyboard users get a clear outline and a skip link, mouse users never see them */
+:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 4px; }
+.page:focus { outline: none; }
+html { scroll-padding-top: calc(var(--menu) + 12px); }
+.skip { position: fixed; top: 10px; left: 10px; z-index: 9; padding: 12px 20px; border-radius: 4px; background: var(--teal); color: #0f171a; font-weight: 500; transform: translateY(-80px); }
+.skip:focus { transform: none; }
+
 /* Menu */
 header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 26px; padding: 14px 28px; }
 /* See through at the top so it blends into the banner, soft dark glass once you scroll */
@@ -48,10 +55,10 @@ h2, h3 { color: var(--teal); }
 h2 { margin: 26px 0 16px; font-size: 25px; font-weight: 600; }
 h2:first-child, h3:first-child { margin-top: 0; }
 h2.xl { font-size: 46px; font-weight: 600; margin-bottom: 26px; }
-h3 { margin: 0 0 14px; font-size: 20px; font-weight: 500; }
+h3, h2.small { margin: 0 0 14px; font-size: 20px; font-weight: 500; }
 
 /* Page layout */
-main { width: min(1140px, 100% - 48px); margin: 0 auto; padding: 24px 0 110px; }
+.page { width: min(1140px, 100% - 48px); margin: 0 auto; padding: 24px 0 110px; }
 section { margin-bottom: 48px; }
 .text { padding: 12px 8px 0; }
 .row { display: grid; grid-template-columns: 40.2% 1fr; gap: 35px; align-items: start; }
@@ -70,7 +77,7 @@ section { margin-bottom: 48px; }
 .badge img { width: 230px; height: 230px; margin: 38px 0 0; }
 .badge strong { display: grid; place-items: center; flex: 1; padding: 0 24px; font-size: 27px; font-weight: 400; line-height: 1.2; }
 .badge i { padding-bottom: 22px; font-size: 20px; color: #666; }
-.badge small { width: 100%; padding: 14px; background: #eee; font-size: 15px; color: #777; }
+.badge small { width: 100%; padding: 14px; background: #eee; font-size: 15px; color: #595959; }
 .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 410px)); gap: 48px 112px; }
 .pairs a { transition: transform .2s ease, box-shadow .2s ease; }
 
@@ -79,10 +86,10 @@ section { margin-bottom: 48px; }
 .btn.big { min-width: 310px; min-height: 50px; font-size: 19px; }
 .btn span { grid-area: 1 / 1; transition: opacity .2s ease; }
 .btn span + span { opacity: 0; }
-.btn:hover, .btn:focus-visible { transform: scale(1.06); box-shadow: 0 0 14px rgb(45 212 191 / .5); outline: none; }
+.btn:hover, .btn:focus-visible { transform: scale(1.06); box-shadow: 0 0 14px rgb(45 212 191 / .5); }
 .btn.swap:hover span, .btn.swap:focus-visible span { opacity: 0; }
 .btn.swap:hover span + span, .btn.swap:focus-visible span + span { opacity: 1; }
-.badge:hover, .badge:focus-visible, .pairs a:hover, .pairs a:focus-visible { transform: scale(1.02); box-shadow: 0 0 14px rgb(45 212 191 / .4); outline: none; }
+.badge:hover, .badge:focus-visible, .pairs a:hover, .pairs a:focus-visible { transform: scale(1.02); box-shadow: 0 0 14px rgb(45 212 191 / .4); }
 
 /* Fun Zone and Say Hi */
 .quiz { width: 100%; max-width: 640px; height: 790px; border: 0; }

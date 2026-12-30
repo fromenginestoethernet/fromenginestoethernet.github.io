@@ -5,12 +5,13 @@
   <title>Say Hi | Marc Zambrana</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Roboto:ital,wght@0,400;0,500;1,400&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
+  <a class="skip" href="#content">Skip to content</a>
   <header>
     <a class="name" href="index.html">Marc Zambrana</a>
-    <nav>
+    <nav aria-label="Main">
       <a href="index.html">Home</a>
       <a href="about.html">About Me</a>
       <a href="certs.html">Certs and Projects</a>
@@ -19,12 +20,13 @@
     </nav>
   </header>
 
+  <main>
   <div class="banner">
     <svg class="wires left" viewBox="0 0 360 284" aria-hidden="true"><path class="m" d="M0,1H92L114,22H155"/><circle class="m" cx="159" cy="22" r="4"/><path class="d" d="M164,1H338"/><circle class="d" cx="342" cy="1" r="4"/><path class="d" d="M164,1H165"/><circle class="d" cx="160" cy="1" r="4"/><path class="d" d="M0,45H183L205,68H338"/><circle class="d" cx="342" cy="68" r="4"/><circle class="d f" cx="342" cy="68" r="1.8"/><path class="d" d="M0,68H160L183,91H224"/><circle class="d" cx="228" cy="91" r="4"/><circle class="d f" cx="228" cy="91" r="1.8"/><path class="d" d="M0,137H69L91,114H178"/><circle class="d" cx="182" cy="114" r="4"/><circle class="d f" cx="182" cy="114" r="1.8"/><path class="r" d="M0,159H228L274,205H292"/><circle class="r" cx="297" cy="205" r="4"/><circle class="r f" cx="297" cy="205" r="1.8"/><path class="d" d="M0,205H69L92,228H338"/><circle class="d" cx="342" cy="228" r="4"/><path class="d" d="M80,284L114,251H201"/><circle class="d" cx="205" cy="251" r="4"/><circle class="d f" cx="205" cy="251" r="1.8"/><path class="d" d="M149,284L160,274H178"/><circle class="d" cx="182" cy="274" r="4"/></svg><svg class="wires right" viewBox="781 0 360 284" aria-hidden="true"><path class="r" d="M1141,45H913L890,22H826"/><circle class="r" cx="821" cy="22" r="4"/><circle class="r f" cx="821" cy="22" r="1.8"/><path class="d" d="M1141,1H940"/><circle class="d" cx="935" cy="1" r="4"/><path class="d" d="M1141,68H936L913,91H871"/><circle class="d" cx="867" cy="91" r="4"/><path class="d" d="M1141,91H1050L1027,114H963"/><circle class="d" cx="958" cy="114" r="4"/><path class="m" d="M1141,114H1073L1050,137H985"/><circle class="m" cx="981" cy="137" r="4"/><path class="m" d="M1141,182H1073L1050,159H985"/><circle class="m" cx="981" cy="159" r="4"/><circle class="m f" cx="981" cy="159" r="1.8"/><path class="m" d="M1141,228H1073L1050,205H849"/><circle class="m" cx="844" cy="205" r="4"/><path class="m" d="M1141,251H1004L981,274H894"/><circle class="m" cx="890" cy="274" r="4"/><circle class="m f" cx="890" cy="274" r="1.8"/><path class="d" d="M1141,274H1050L1039,284"/></svg>
     <h1>Say Hi</h1>
   </div>
 
-  <main>
+  <div class="page" id="content" tabindex="-1">
 
     <section>
       <svg class="v8" viewBox="0 0 1020 650" role="img" aria-label="What are you taking? Pick one V8, no takebacks. LS, Chevy small block V8. Coyote, Ford 5.0L DOHC V8. VK56, Nissan 5.6L DOHC V8. Cast your vote below.">
@@ -42,7 +44,7 @@
           <g transform="translate(100,51)"><g transform="rotate(35)"><rect x="-44" y="-19" width="88" height="38" rx="6" fill="#333" stroke="#e05252" stroke-width="2.5"/><circle cx="-30" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="-10" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="10" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="30" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/></g></g><g transform="translate(176,51)"><g transform="rotate(-35)"><rect x="-44" y="-19" width="88" height="38" rx="6" fill="#333" stroke="#e05252" stroke-width="2.5"/><circle cx="-30" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="-10" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="10" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="30" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/></g></g>
           <circle cx="138" cy="130" r="17" fill="#1a1a1a" stroke="#e05252" stroke-width="4"/><circle cx="138" cy="130" r="5" fill="#e05252"/>
           <text x="138" y="228" class="anton" font-size="56">LS</text>
-          <text x="138" y="267" font-size="19" font-weight="500" fill="#e05252">CHEVY SMALL BLOCK V8</text>
+          <text x="138" y="267" font-size="19" font-weight="500" fill="#f27474">CHEVY SMALL BLOCK V8</text>
           <text x="138" y="300" font-size="16" fill="#a5a5a5">Simple, tough, swaps into anything</text>
         </g>
         <g transform="translate(372,226)">
@@ -51,7 +53,7 @@
           <g transform="translate(100,51)"><g transform="rotate(35)"><rect x="-44" y="-19" width="88" height="38" rx="6" fill="#333" stroke="#e05252" stroke-width="2.5"/><circle cx="-30" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="-10" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="10" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="30" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/></g></g><g transform="translate(176,51)"><g transform="rotate(-35)"><rect x="-44" y="-19" width="88" height="38" rx="6" fill="#333" stroke="#e05252" stroke-width="2.5"/><circle cx="-30" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="-10" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="10" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="30" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/></g></g>
           <circle cx="138" cy="130" r="17" fill="#1a1a1a" stroke="#e05252" stroke-width="4"/><circle cx="138" cy="130" r="5" fill="#e05252"/>
           <text x="138" y="228" class="anton" font-size="56">COYOTE</text>
-          <text x="138" y="267" font-size="19" font-weight="500" fill="#e05252">FORD 5.0L DOHC V8</text>
+          <text x="138" y="267" font-size="19" font-weight="500" fill="#f27474">FORD 5.0L DOHC V8</text>
           <text x="138" y="300" font-size="16" fill="#a5a5a5">Loves to rev, modern and proven</text>
         </g>
         <g transform="translate(677,226)">
@@ -60,7 +62,7 @@
           <g transform="translate(100,51)"><g transform="rotate(35)"><rect x="-44" y="-19" width="88" height="38" rx="6" fill="#333" stroke="#e05252" stroke-width="2.5"/><circle cx="-30" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="-10" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="10" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="30" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/></g></g><g transform="translate(176,51)"><g transform="rotate(-35)"><rect x="-44" y="-19" width="88" height="38" rx="6" fill="#333" stroke="#e05252" stroke-width="2.5"/><circle cx="-30" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="-10" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="10" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/><circle cx="30" cy="0" r="8" fill="#141414" stroke="#777" stroke-width="2"/></g></g>
           <circle cx="138" cy="130" r="17" fill="#1a1a1a" stroke="#e05252" stroke-width="4"/><circle cx="138" cy="130" r="5" fill="#e05252"/>
           <text x="138" y="228" class="anton" font-size="56">VK56</text>
-          <text x="138" y="267" font-size="19" font-weight="500" fill="#e05252">NISSAN 5.6L DOHC V8</text>
+          <text x="138" y="267" font-size="19" font-weight="500" fill="#f27474">NISSAN 5.6L DOHC V8</text>
           <text x="138" y="300" font-size="16" fill="#a5a5a5">Big torque, the sleeper pick</text>
         </g>
         <text x="510" y="600" font-size="21" letter-spacing="2.5" fill="#eee">CAST YOUR VOTE BELOW</text>
@@ -76,6 +78,7 @@
     <section class="center">
       <a class="btn swap" href="https://www.linkedin.com/in/marc-zambrana" target="_blank" rel="noopener"><span>Connect on LinkedIn</span><span aria-hidden="true">Say Hi</span></a>
     </section>
+  </div>
   </main>
 
   <script>
