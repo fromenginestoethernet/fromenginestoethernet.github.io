@@ -120,8 +120,9 @@ footer .wires { top: auto; bottom: 22px; transform: scaleY(-1); }
 .signoff small { color: #c3ced1; font-size: 14px; }
 
 /* Big animated banners */
-.hero { height: calc(470px + var(--menu)); }
-.shout { z-index: 2; font: 400 clamp(44px, 10.2vw, 132px)/1.04 Anton, Impact, sans-serif; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 6px 30px rgb(0 0 0 / .6); }
+.hero { height: calc(300px + var(--menu)); }
+.hero::after { inset: 62% 0 0; }
+.shout { z-index: 2; font: 400 clamp(40px, 7.2vw, 88px)/1.08 Anton, Impact, sans-serif; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 6px 30px rgb(0 0 0 / .6); }
 .shout > span { display: grid; justify-items: center; }
 .shout small { margin-right: .3em; font-size: .42em; vertical-align: .32em; }
 .line { white-space: nowrap; }
@@ -133,9 +134,14 @@ footer .wires { top: auto; bottom: 22px; transform: scaleY(-1); }
 @keyframes off { to { transform: translateY(-110%); } }
 .landed .gas, .landed .net { animation: land .7s ease; }
 @keyframes land { 40% { filter: drop-shadow(0 0 26px currentColor); transform: scale(1.05); } }
-.hold { position: absolute; z-index: 3; right: 28px; bottom: 34px; width: 40px; height: 40px; border: 1px solid #71858f; border-radius: 50%; background: rgb(15 23 26 / .7); color: #fff; font-size: 13px; cursor: pointer; }
+.hold { position: absolute; z-index: 3; right: 28px; bottom: 0; width: 36px; height: 36px; border: 1px solid #71858f; border-radius: 50%; background: rgb(15 23 26 / .7); color: #fff; font-size: 13px; cursor: pointer; }
 .hold:hover { border-color: var(--teal); color: var(--teal); }
 @media (prefers-reduced-motion: reduce) { .car, .hold { display: none; } }
+
+/* Fun Zone crashes */
+.bam { fill: #c22f2c; font: 400 15px Anton, Impact, sans-serif; text-anchor: middle; }
+.say { fill: #10191c; font: 700 13px Roboto, Arial, sans-serif; text-anchor: middle; }
+@media (prefers-reduced-motion: reduce) { .wires > g { display: none; } }
 
 /* V8 vote */
 [hidden] { display: none !important; }
