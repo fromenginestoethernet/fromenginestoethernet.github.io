@@ -29,11 +29,11 @@ header::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity
 header.scrolled::before { opacity: 1; }
 header a { color: #fff; text-decoration: none; }
 .name { font-size: 20px; }
-nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
-nav a:hover { color: var(--teal); }
+header nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+header nav a:hover { color: var(--teal); }
 nav a[aria-current] { font-weight: 700; }
-nav a[href="fun-zone.html"]::before { content: ""; display: inline-block; width: 46px; height: 32px; margin: -10px 7px -10px 0; vertical-align: middle; background: url(images/flags.svg) center / contain no-repeat; transition: transform .2s ease; }
-nav a[href="fun-zone.html"]:hover::before, nav a[href="fun-zone.html"]:focus-visible::before { transform: scale(1.18); }
+header nav a[href="fun-zone.html"]::before { content: ""; display: inline-block; width: 46px; height: 32px; margin: -10px 7px -10px 0; vertical-align: middle; background: url(images/flags.svg) center / contain no-repeat; transition: transform .2s ease; }
+header nav a[href="fun-zone.html"]:hover::before, header nav a[href="fun-zone.html"]:focus-visible::before { transform: scale(1.18); }
 
 /* Banner with the circuit lines */
 .banner { position: relative; display: grid; place-items: center; height: calc(284px + var(--menu)); margin-top: calc(-1 * var(--menu)); overflow: hidden; padding: var(--menu) 16px 0;
@@ -61,7 +61,7 @@ h2.xl { font-size: 46px; font-weight: 600; margin-bottom: 26px; }
 h3, h2.small { margin: 0 0 14px; font-size: 20px; font-weight: 500; }
 
 /* Page layout */
-.page { width: min(1140px, 100% - 48px); margin: 0 auto; padding: 24px 0 110px; }
+.page { width: min(1140px, 100% - 48px); margin: 0 auto; padding: 24px 0 30px; }
 section { margin-bottom: 48px; }
 .text { padding: 12px 8px 0; }
 .row { display: grid; grid-template-columns: 40.2% 1fr; gap: 35px; align-items: start; }
@@ -97,6 +97,27 @@ section { margin-bottom: 48px; }
 /* Fun Zone and Say Hi */
 .quiz { width: 100%; max-width: 640px; height: 790px; border: 0; }
 .note { padding: 60px 24px; border: 1px dashed #35595a; border-radius: 8px; color: #b9c6c8; text-align: center; }
+
+/* Footer: the banner upside down, fading in from the page */
+footer { position: relative; overflow: hidden; padding: 10px 28px 0;
+  background: radial-gradient(ellipse 45% 95% at 0 100%, #143d3b, transparent), radial-gradient(ellipse 45% 95% at 100% 100%, #143d3b, transparent), #10151d; }
+footer::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(var(--bg) 30%, rgb(15 23 26 / .93) 40%, rgb(15 23 26 / .7) 54%, rgb(15 23 26 / .36) 72%, rgb(15 23 26 / .1) 90%, rgb(15 23 26 / 0)); }
+footer .wires { top: auto; bottom: 22px; transform: scaleY(-1); }
+.foot, .signoff { position: relative; z-index: 2; }
+.foot { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px 40px; align-items: start; width: min(1140px, 100%); margin: 0 auto; padding-top: 30px; }
+.foot strong { display: block; font: 600 24px/1.2 Oswald, Impact, sans-serif; }
+.foot p { margin: 6px 0 0; color: #c3ced1; }
+.foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; }
+.foot a { padding: 3px 0; color: #fff; text-decoration: none; }
+.foot a:hover { color: var(--teal); }
+.foot a[aria-current] { font-weight: 700; }
+.social { display: flex; justify-content: flex-end; gap: 6px 26px; }
+.social a { color: var(--teal); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.social a:hover { color: #fff; }
+.signoff { max-width: 390px; margin: 0 auto; padding: 96px 0 54px; text-align: center; text-wrap: balance; }
+.signoff p { margin: 0 0 14px; font-size: 19px; }
+.signoff small { color: #c3ced1; font-size: 14px; }
 
 /* V8 vote */
 [hidden] { display: none !important; }
@@ -149,11 +170,15 @@ section { margin-bottom: 48px; }
   .row.cert.flip .badge { order: 0; }
   .badge { width: min(357px, 100%); margin: 0 auto; }
   .pairs { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .foot { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .social { justify-content: center; }
+  .signoff { padding-top: 64px; }
+  footer .wires { opacity: .22; }
   .engines { grid-template-columns: minmax(0, 1fr); }
   .vote legend { font-size: 42px; }
   .fields > p:first-child { margin: 0 0 26px; }
   .rule { font-size: 17px; }
-  .wires { opacity: .45; }
+  header ~ main .wires { opacity: .45; }
   h1, h2.xl { font-size: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
