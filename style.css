@@ -21,11 +21,11 @@ a { color: var(--teal); }
 p { margin: 0 0 16px; }
 
 /* Each page gets its own paint job */
-.red { --glow: #4a1c20; --wire: #a04545; --wire2: #a04545; --pop: #ff5b57; --dot: #ff5b57; --head: #ff6f6b; }
-.gold { --glow: #43350f; --wire: #96762a; --wire2: #96762a; --pop: #ffc83d; --dot: #ffc83d; --head: #ffc83d; }
+.duo { --pop: #ff5b57; }
 .blue { --glow: #123a52; --wire: #357fa6; --wire2: #357fa6; --pop: #5bc8ff; --dot: #5bc8ff; }
 .paint { font: 400 clamp(38px, 7vw, 86px)/1.1 Anton, Impact, sans-serif; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 6px 30px rgb(0 0 0 / .6); }
 .paint span { color: var(--pop); }
+.duo .paint { color: var(--teal); }
 
 /* Keyboard users get a clear outline and a skip link, mouse users never see them */
 :focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 4px; }
@@ -168,9 +168,9 @@ footer .wires { top: auto; bottom: 22px; transform: scaleY(-1); }
   .fun .hold { right: 14px; bottom: 6px; }
 }
 
-/* Offset frames on the About Me and project photos, in each page's color, matching Home */
-.gold .row > img, .red .row > img { border-radius: 6px; box-shadow: -10px -10px 0 -4px var(--bg), -12px -12px 0 -2px var(--pop); }
-.gold .row.low > img, .red .row.low > img { box-shadow: 10px 10px 0 -4px var(--bg), 12px 12px 0 -2px var(--pop); }
+/* Offset frames on the About Me and project photos, red and teal, matching Home */
+.duo .row > img { border-radius: 6px; box-shadow: -10px -10px 0 -4px var(--bg), -12px -12px 0 -2px var(--pop); }
+.duo .row.low > img { box-shadow: 10px 10px 0 -4px var(--bg), 12px 12px 0 -2px var(--teal); }
 
 /* Home story */
 .zig { position: relative; display: grid; grid-template: auto 230px auto / 46fr 8fr 46fr; margin: 10px 0 60px; }
