@@ -17,3 +17,8 @@ The site runs on HTML, CSS and JavaScript, and it's hosted on GitHub Pages. The 
 LinkedIn: https://www.linkedin.com/in/marc-zambrana
 
 Credly: https://www.credly.com/users/marc-zambrana
+
+
+## What's Next
+
+I want to add real engine sounds to the V8 vote, so you can hear each motor before you pick one.
