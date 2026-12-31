@@ -65,7 +65,7 @@
             <small>Loves to rev, modern and proven</small>
           </label>
           <label class="engine">
-            <input type="radio" name="entry.962113933" value="VK56 (Nissan)">
+            <input type="radio" name="entry.962113933" value="HEMI (Mopar)">
             <span class="tag" aria-hidden="true">&#10003; Your pick</span>
             <span class="photo">
             <svg viewBox="40 0 196 152" aria-hidden="true">
@@ -73,15 +73,15 @@
               <g transform="translate(100,51)"><g transform="rotate(35)"><rect class="line" x="-44" y="-19" width="88" height="38" rx="6" fill="#333" stroke-width="2.5"/><circle cx="-30" cy="0" r="8" fill="#141414" stroke="#888" stroke-width="2"/><circle cx="-10" cy="0" r="8" fill="#141414" stroke="#888" stroke-width="2"/><circle cx="10" cy="0" r="8" fill="#141414" stroke="#888" stroke-width="2"/><circle cx="30" cy="0" r="8" fill="#141414" stroke="#888" stroke-width="2"/></g></g><g transform="translate(176,51)"><g transform="rotate(-35)"><rect class="line" x="-44" y="-19" width="88" height="38" rx="6" fill="#333" stroke-width="2.5"/><circle cx="-30" cy="0" r="8" fill="#141414" stroke="#888" stroke-width="2"/><circle cx="-10" cy="0" r="8" fill="#141414" stroke="#888" stroke-width="2"/><circle cx="10" cy="0" r="8" fill="#141414" stroke="#888" stroke-width="2"/><circle cx="30" cy="0" r="8" fill="#141414" stroke="#888" stroke-width="2"/></g></g>
               <circle class="line" cx="138" cy="130" r="17" fill="#1a1a1a" stroke-width="4"/><circle class="dot" cx="138" cy="130" r="5"/>
             </svg>
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nissan%20VK56DE%20001.JPG?width=640" alt="" onerror="this.remove()">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/05%20Dodge%20Magnum%20RT%20Engine%20Bay%20%286449079493%29.jpg?width=640" alt="" onerror="this.remove()">
             </span>
-            <strong>VK56</strong>
-            <b>Nissan 5.6L DOHC V8</b>
-            <small>Big torque, the sleeper pick</small>
+            <strong>HEMI</strong>
+            <b>Mopar 5.7L HEMI V8</b>
+            <small>Loud, proud and always thirsty</small>
           </label>
           </div>
         </fieldset>
-        <p class="credits">Photos: LS: <a href="https://commons.wikimedia.org/wiki/File:GM%20LS3%20Engine.jpg" target="_blank" rel="noopener">Junglecat</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Coyote: <a href="https://commons.wikimedia.org/wiki/File:Ford%20Mustang%20VI%205.0%20Motor%20Leimershof%20-20190907-RM-170155.jpg" target="_blank" rel="noopener">Ermell</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. VK56: <a href="https://commons.wikimedia.org/wiki/File:Nissan%20VK56DE%20001.JPG" target="_blank" rel="noopener">Tennen-Gas</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p>
+        <p class="credits">Photos: LS: <a href="https://commons.wikimedia.org/wiki/File:GM%20LS3%20Engine.jpg" target="_blank" rel="noopener">Junglecat</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Coyote: <a href="https://commons.wikimedia.org/wiki/File:Ford%20Mustang%20VI%205.0%20Motor%20Leimershof%20-20190907-RM-170155.jpg" target="_blank" rel="noopener">Ermell</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. HEMI: <a href="https://commons.wikimedia.org/wiki/File:05%20Dodge%20Magnum%20RT%20Engine%20Bay%20%286449079493%29.jpg" target="_blank" rel="noopener">Greg Gjerdingen</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>.</p>
         <div class="fields">
           <p>Pick a V8 or just leave me a message. You can do both if you want. No sign in needed.</p>
           <label for="who">Your name (optional)</label>
@@ -109,12 +109,12 @@
     <script>
       // Vote totals, approved comments and likes
       const FEED = 'https://script.google.com/macros/s/AKfycbwpxfMAAmz6kmptj7pG6V-gqEhzmZbcuZEDxAecCxi8MD1KVxmnVyQyXlxTn8wiSanT/exec', DEMO = false;
-      const sample = { votes: { LS: 14, Coyote: 17, VK56: 6 }, comments: [
+      const sample = { votes: { LS: 14, Coyote: 17, HEMI: 6 }, comments: [
         { id: 's1', team: 'Coyote', text: 'Sample comment: nothing sounds like a 5.0 at 7,000 RPM.', likes: 8 },
         { id: 's2', team: 'Coyote', text: 'Sample comment: my first car was a Mustang, so I had no choice.', likes: 3 },
         { id: 's3', team: 'LS', text: 'Sample comment: it fits in everything. EVERYTHING.', likes: 11 },
         { id: 's4', team: 'LS', text: 'Sample comment: cheap parts and big power.', likes: 4 },
-        { id: 's5', team: 'VK56', text: 'Sample comment: my Titan has 240,000 miles and still pulls.', likes: 6 }] };
+        { id: 's5', team: 'HEMI', text: 'Sample comment: my Ram has 240,000 miles and still pulls.', likes: 6 }] };
       const load = async () => DEMO ? sample : (await fetch(FEED)).json();
       let feed = load().catch(() => null); // fetched before the vote, so the new vote can be added on top
       const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
