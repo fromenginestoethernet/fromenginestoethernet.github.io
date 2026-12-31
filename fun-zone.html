@@ -36,7 +36,10 @@
   const quiz = document.querySelector(".quiz");
   addEventListener("message", e => {
     if (e.source !== quiz.contentWindow || !e.data) return;
-    if (e.data.quizHeight > 0) quiz.style.height = e.data.quizHeight + "px";
+    if (e.data.quizHeight > 0) {
+      quiz.style.height = e.data.quizHeight + "px";
+      quiz.contentDocument.documentElement.style.overflow = "hidden";
+    }
     if (e.data.quizTop && quiz.getBoundingClientRect().top < 0) quiz.scrollIntoView();
   });
 </script>
