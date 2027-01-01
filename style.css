@@ -103,6 +103,8 @@ section { margin-bottom: 48px; }
 .now { position: relative; display: flex; flex-direction: column; min-height: 225px; padding: 18px 116px 18px 20px; border: 3px solid var(--teal); border-radius: 7px; background: #1b262c; color: var(--text); text-decoration: none; }
 /* Badge borders switch between teal and red, left and right */
 .row.cert.flip .badge, .now:nth-child(even) { border-color: #ff5b57; }
+/* Light gray around the orange Claude badges */
+.pairs a:not(.now) { align-self: start; overflow: hidden; border: 3px solid #c3ced1; border-radius: 7px; }
 .now small { font-size: 16px; }
 .now strong { margin-top: 22px; font-size: 23px; font-weight: 500; line-height: 1.25; }
 .now time { margin-top: auto; font-size: 17px; }
