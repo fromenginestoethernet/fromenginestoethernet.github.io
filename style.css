@@ -88,7 +88,7 @@ section { margin-bottom: 48px; }
 .row.cert h3 { font-size: 32px; }
 .row.cert p { font-size: 21px; line-height: 1.55; }
 .row.cert.flip .badge { order: 2; }
-.badge { display: flex; flex-direction: column; align-items: center; height: 470px; overflow: hidden; border: 1px solid #34454d; border-radius: 7px; background: #1b262c; color: var(--text); text-align: center; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.badge { display: flex; flex-direction: column; align-items: center; height: 470px; overflow: hidden; border: 3px solid var(--teal); border-radius: 7px; background: #1b262c; color: var(--text); text-align: center; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
 .badge img { width: 230px; height: 230px; margin: 38px 0 0; border-radius: 14px; filter: brightness(.93); }
 /* Trims the white around each badge without touching the pictures */
 .badge img[src*="hardware"], .badge img[src*="badge-os"] { border-radius: 25px; }
@@ -100,7 +100,9 @@ section { margin-bottom: 48px; }
 .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 410px)); gap: 48px 112px; }
 .pairs a { transition: transform .2s ease, box-shadow .2s ease; }
 /* ServiceNow badge cards, the icon is cropped out of the screenshot */
-.now { position: relative; display: flex; flex-direction: column; min-height: 225px; padding: 18px 116px 18px 20px; border: 1px solid #34454d; border-radius: 7px; background: #1b262c; color: var(--text); text-decoration: none; }
+.now { position: relative; display: flex; flex-direction: column; min-height: 225px; padding: 18px 116px 18px 20px; border: 3px solid var(--teal); border-radius: 7px; background: #1b262c; color: var(--text); text-decoration: none; }
+/* Badge borders switch between teal and red, left and right */
+.row.cert.flip .badge, .now:nth-child(even) { border-color: #ff5b57; }
 .now small { font-size: 16px; }
 .now strong { margin-top: 22px; font-size: 23px; font-weight: 500; line-height: 1.25; }
 .now time { margin-top: auto; font-size: 17px; }
