@@ -7,10 +7,11 @@
     '<path d="M3 11L12 4L21 11V20H14V14H10V20H3Z"/>',
     '<circle cx="12" cy="8" r="4"/><path d="M4 21C4 16 8 14 12 14S20 16 20 21"/>',
     '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22L12 19L17 22L15.5 14"/>',
-    '<path d="M5 22V3M5 4H20L17 9L20 14H5"/>',
+    '', // Fun Zone uses the same checkered flags as the desktop menu
     '<path d="M3 5H21V17H11L6 21V17H3Z"/>'];
   links.forEach((a, i) => {
-    a.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[i]}</svg><span class="long">${a.textContent}</span><span class="short">${names[i]}</span>`;
+    const icon = icons[i] ? `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[i]}</svg>` : '<img class="icon" src="images/flags.svg" alt="" style="width:40px">';
+    a.innerHTML = `${icon}<span class="long">${a.textContent}</span><span class="short">${names[i]}</span>`;
   });
   header.insertAdjacentHTML('beforeend', `<a class="me" href="index.html" aria-hidden="true" tabindex="-1"></a><div class="rev" aria-hidden="true">${'<i></i>'.repeat(24)}</div>`);
   header.classList.add('dash');
